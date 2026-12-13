@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lapor Sumedang - Suara Warga untuk Fasilitas Umum</title>
+<meta name="description" content="Laporkan jalan rusak, lampu jalan mati, sampah, dan masalah lain di Sumedang dalam 1 menit. Pantau perkembangannya bersama warga.">
+<meta property="og:title" content="Lapor Sumedang">
+<meta property="og:description" content="Lihat jalan rusak atau lampu mati? Laporkan dalam 1 menit.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📣</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">Lapor Sumedang</p>
+    <h1>Lihat jalan rusak atau lampu mati? Laporkan dalam 1 menit.</h1>
+    <p class="lead">Satu laporan warga bisa didukung warga lain. Makin banyak dukungan, makin sulit diabaikan.</p>
+    <ol class="steps">
+      <li>Foto &amp; tandai lokasi</li>
+      <li>Kirim, dapat nomor tiket</li>
+      <li>Pantau sampai selesai</li>
+    </ol>
+    <a class="btn cta" href="#formLapor">Buat laporan</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="notice">Situs ini inisiatif warga dan belum terhubung resmi dengan Pemkab Sumedang. Untuk keadaan darurat, hubungi layanan darurat setempat.</p>
+
+  <div class="stats" role="group" aria-label="Filter status">
+    <button class="stat active" data-status="all"><b id="statTotal">0</b><span>Semua laporan</span></button>
+    <button class="stat" data-status="pending"><b id="statPending">0</b><span>Menunggu</span></button>
+    <button class="stat" data-status="proses"><b id="statProses">0</b><span>Diproses</span></button>
+    <button class="stat" data-status="selesai"><b id="statSelesai">0</b><span>Sudah diperbaiki</span></button>
+  </div>
+
+  <section class="panel">
+    <h2>Buat laporan baru</h2>
+    <form id="formLapor">
+      <div class="row">
+        <div class="field"><label for="nama">Nama</label>
+          <input type="text" id="nama" placeholder="Nama Anda" required>
+          <label class="check"><input type="checkbox" id="anonim"> Sembunyikan nama saya di daftar</label></div>
+        <div class="field"><label for="kategori">Jenis masalah</label>
+          <select id="kategori" required><option value="">Pilih jenis masalah</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="kecamatan">Kecamatan</label>
+          <select id="kecamatan" required><option value="">Pilih kecamatan</option></select></div>
+        <div class="field"><label for="lokasi">Nama jalan / desa / patokan</label>
+          <input type="text" id="lokasi" placeholder="Contoh: Jl. Prabu Gajah Agung, depan pasar" required>
+          <button type="button" class="link" id="btnGps">Gunakan lokasi saya sekarang</button>
+          <small id="gpsInfo" aria-live="polite"></small></div>
+      </div>
+      <div class="field"><label for="foto">Foto (disarankan)</label>
+        <input type="file" id="foto" accept="image/*" capture="environment"></div>
+      <div class="field"><label for="deskripsi">Ceritakan masalahnya</label>
+        <textarea id="deskripsi" placeholder="Sejak kapan, seberapa parah, siapa yang terdampak" required></textarea></div>
+      <button type="submit" class="btn" id="btnKirim">Kirim laporan</button>
+    </form>
+    <div id="sukses" class="sukses" hidden></div>
+  </section>
+
+  <section>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div class="tools">
+        <input type="search" id="inputCari" placeholder="Cari lokasi, isi, atau nomor tiket" aria-label="Cari laporan">
+        <select id="urut" aria-label="Urutkan">
+          <option value="baru">Terbaru</option>
+          <option value="dukung">Dukungan terbanyak</option>
+          <option value="belum">Belum selesai dulu</option>
+        </select>
+      </div>
+    </div>
+    <h2 id="judulDaftar">Laporan warga</h2>
+    <div id="daftarLaporan"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">Lapor Sumedang. Data pada versi ini tersimpan di browser Anda sendiri.</footer>
+
+<div id="modalDetail" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal" aria-label="Tutup">&times;</button>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
